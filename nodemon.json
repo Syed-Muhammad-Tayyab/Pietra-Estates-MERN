@@ -1,0 +1,6 @@
+{
+  "watch": ["server"],
+  "ignore": ["server/data/**", "server/data", "*.json.tmp"],
+  "ext": "js",
+  "delay": 300
+}

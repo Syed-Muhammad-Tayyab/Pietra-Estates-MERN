@@ -1,0 +1,39 @@
+# Pietra Estates — CI · Developed by Syed Muhammad Tayyab
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Install · Test · Build · Boot (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Self-test (diary rules, 30 photos, store, PDF)
+        run: npm test
+
+      - name: Build the React client
+        run: npm run build
+
+      - name: Smoke test — API boots with no database installed
+        run: |
+          PORT=5055 node server/index.js &
+          sleep 4
+          curl -fsS http://localhost:5055/api/health
+          curl -fsS "http://localhost:5055/api/residences" | grep -q casa-pietra
