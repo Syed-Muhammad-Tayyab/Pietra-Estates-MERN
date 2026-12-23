@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, prettyDate } from '../api.js';
+import { api, prettyDate, request } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -140,7 +140,7 @@ export function FactSheetForm({ residence }) {
     setErr('');
     setBusy(true);
     try {
-      const res = await fetch(`/api/residences/${residence.slug}/factsheet`, {
+      const res = await request(`/api/residences/${residence.slug}/factsheet`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, name: user?.name }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Could not create the fact sheet');

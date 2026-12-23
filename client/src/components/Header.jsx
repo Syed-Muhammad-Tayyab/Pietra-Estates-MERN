@@ -26,11 +26,11 @@ export default function Header() {
       <nav>
         <NavLink to="/residences" end>Residences</NavLink>
         <NavLink to="/tour">Grand tour</NavLink>
-        <a href="/#viewings">Private viewings</a>
-        <a href="/#costs">Every cost</a>
+        <a href={`${import.meta.env.BASE_URL}#viewings`}>Private viewings</a>
+        <a href={`${import.meta.env.BASE_URL}#costs`}>Every cost</a>
         {user?.role === 'admin' && <Link className="icon-btn" to="/admin" aria-label="Admin"><Icon.grid /></Link>}
         <Link className="icon-btn" to={user ? '/account' : '/login'} aria-label={user ? 'Account' : 'Sign in'}><Icon.user /></Link>
-        <a className="pill" href="/#viewings">Private viewing</a>
+        <a className="pill" href={`${import.meta.env.BASE_URL}#viewings`}>Private viewing</a>
       </nav>
     </header>
   );
