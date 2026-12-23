@@ -584,6 +584,7 @@ The viewing rules (slots, window, notice) live in [`server/lib/slots.js`](server
 | `npm test` | Self-test: the tour, diary rules, 45 photos, data store, one household per slot, PDF |
 | `npm run seed` | Restores the nine residences (keeps clients, viewings and leads) |
 | `npm run build` | Builds the React app into `dist/` |
+| `npm run build:pages` | Builds the static GitHub Pages version into `dist/` |
 | `npm start` | Production: the API serves the built app on `:5050` |
 
 <p align="center"><img src="docs/assets/divider.svg" width="100%" alt=""/></p>
@@ -626,6 +627,14 @@ curl -X POST http://localhost:5050/api/viewings -H "Content-Type: application/js
 </details>
 
 <p align="center"><img src="docs/assets/divider.svg" width="100%" alt=""/></p>
+
+## 🌍 Live on GitHub Pages
+
+**https://syed-muhammad-tayyab.github.io/Pietra-Estates-MERN/**
+
+Every push to `main` runs [`pages.yml`](.github/workflows/pages.yml), which builds the site with `npm run build:pages` and publishes it. One-time setup: **Settings → Pages → Source → GitHub Actions**.
+
+GitHub Pages only serves static files, so in this build the same Express route files run inside the browser ([`client/pages-demo`](client/pages-demo)). Bookings, accounts and agent changes are saved in the visitor's own browser. For one shared database, deploy to Vercel with MongoDB Atlas (below).
 
 ## ▲ Deploy to Vercel
 
