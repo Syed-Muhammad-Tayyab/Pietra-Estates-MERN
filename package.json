@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "concurrently": "^9.1.0",
+    "concurrently": "^10.1.0",
     "nodemon": "^3.1.9",
     "vite": "^5.4.11"
   },
