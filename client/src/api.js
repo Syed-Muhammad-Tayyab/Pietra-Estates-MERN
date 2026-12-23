@@ -14,6 +14,10 @@ export class ApiError extends Error {
   }
 }
 
+// Every API call goes through here. On GitHub Pages (`npm run build:pages`) there is no server,
+// so the same routes run inside the browser instead; everywhere else this is a plain fetch.
+export const request = async (url, opts) => (__PAGES__ ? (await import('../pages-demo/server.js')).handle(url, opts) : fetch(url, opts));
+
 // Small fetch wrapper: JSON in/out, bearer token, readable errors.
 export async function api(path, { method = 'GET', body, form } = {}) {
   const headers = {};
@@ -27,7 +31,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
   }
   let res;
   try {
-    res = await fetch(`/api${path}`, { method, headers, body: payload });
+    res = await request(`/api${path}`, { method, headers, body: payload });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. If you are running it locally, keep `npm run dev` open in the terminal.');
   }
